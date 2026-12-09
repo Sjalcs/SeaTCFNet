@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SeaTCFNet Studio</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><div class="identity"><span class="logo">ST</span><div><strong>SeaTCFNet Studio</strong><small>Infrared Detection System</small></div></div><nav><button id="workspaceTab" class="nav active" data-i18n="workspace">检测工作台</button><button id="historyTab" class="nav" data-i18n="history">任务记录</button></nav><div class="header-actions"><span class="system"><i></i><span data-i18n="ready">系统就绪</span></span><button id="lang" class="utility">EN</button></div></header>
+<main>
+ <aside class="rail"><button class="railbtn active" title="Workspace">⌖</button><button class="railbtn" title="Files">▤</button><button class="railbtn" title="Models">◫</button><button class="railbtn bottom" title="Settings">⚙</button></aside>
+ <aside class="sidebar">
+  <div class="panel-title"><span data-i18n="task">检测任务</span><button id="clear" title="Clear">＋</button></div>
+  <label class="drop" id="dropzone"><input id="fileInput" type="file" multiple accept="image/*"><span class="dropicon">⇧</span><strong data-i18n="dropTitle">添加红外图像</strong><small data-i18n="dropHint">拖放文件或点击浏览，可多选</small></label>
+  <div class="queue-head"><span data-i18n="queue">图像队列</span><b id="queueCount">0</b></div><div id="queue" class="queue"><p class="empty-text" data-i18n="noFiles">尚未添加文件</p></div>
+ </aside>
+ <section class="stage">
+  <div class="toolbar"><div class="segmented"><button class="view active" data-view="result" data-i18n="result">检测结果</button><button class="view" data-view="original" data-i18n="original">原图</button><button class="view" data-view="mask" data-i18n="mask">掩膜</button><button class="view" data-view="heatmap" data-i18n="response">响应图</button></div><div class="tools"><label><input id="boxes" type="checkbox" checked><span data-i18n="boxes">检测框</span></label><button id="zoomOut" title="Zoom out">−</button><button id="fit" title="Fit">⊙</button><button id="zoomIn" title="Zoom in">＋</button><button id="download" title="Download">⇩</button></div></div>
+  <div class="viewport" id="viewport"><div class="welcome"><span>⌖</span><h2 data-i18n="welcome">红外小目标检测工作台</h2><p data-i18n="welcomeHint">从左侧添加图像以创建检测任务</p></div><img id="preview"><div id="loading" class="loading"><i></i><strong data-i18n="processing">正在执行模型推理</strong></div></div>
+  <footer><span id="dimensions">— × —</span><span id="zoom">100%</span><span data-i18n="fullImage">完整图像推理</span></footer>
+ </section>
+ <aside class="inspector">
+  <div class="panel-title" data-i18n="inspector">检测配置</div>
+  <label class="control"><span data-i18n="model">模型配置</span><select id="model"><optgroup label="SeaTCFNet"><option value="irstd1k">SeaTCFNet · IRSTD-1K (400e)</option><option value="sea">SeaTCFNet · Maritime (250e)</option></optgroup><optgroup label="Comparison models"><option value="acm_irstd1k">ACM · IRSTD-1K (400e)</option><option value="alcnet_irstd1k">ALCNet · IRSTD-1K (400e)</option></optgroup></select></label>
+  <div class="preset-note" id="presetNote" data-i18n="generalPreset">通用红外场景配置</div>
+  <label class="control"><span><i data-i18n="threshold">响应阈值</i><output id="thresholdValue">0.50</output></span><input id="threshold" type="range" min=".05" max=".95" step=".01" value=".50"></label>
+  <label class="control"><span><i data-i18n="minArea">最小区域</i><output id="areaValue">1 px</output></span><input id="minArea" type="range" min="1" max="40" value="1"></label>
+  <button id="run" class="run" disabled><span>▶</span><i data-i18n="run">运行检测</i></button>
+  <div class="summary"><div><strong id="count">—</strong><span data-i18n="targets">目标</span></div><dl><dt data-i18n="latency">推理耗时</dt><dd id="latency">—</dd><dt data-i18n="device">运行设备</dt><dd id="device">—</dd></dl></div>
+  <div class="result-head"><span data-i18n="targetList">目标列表</span><button id="exportPdf" data-i18n="report">PDF报告</button></div><div id="targets" class="targets"><p class="empty-text" data-i18n="noResult">暂无检测结果</p></div>
+ </aside>
+</main><script src="app.js"></script><script src="portable.js"></script></body></html>
